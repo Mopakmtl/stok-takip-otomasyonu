@@ -1,0 +1,50 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.csproj.user
+*.dbmdl
+*.jfm
+*.vs/
+*.pidb
+*.scc
+
+# ASP.NET
+[Oo]bj/
+[Bb]in/
+App_Data/
+*.log
+*.vscode/
+
+# Visual Studio
+.vs/
+*.sln.ide/
+*.VC.db
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# Node
+node_modules/
+npm-debug.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+packages/
+*.nupkg
+*.dll
+*.exe
+*.pdb
+
+# wwwroot/lib (if restored)
+wwwroot/lib/
+
+# Temp
+__pycache__/
+*.py[cod]

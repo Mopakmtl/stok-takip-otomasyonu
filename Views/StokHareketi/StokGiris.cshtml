@@ -1,0 +1,42 @@
+@{
+    ViewData["Title"] = "Stok Giriş";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-success">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="bi bi-arrow-down-circle"></i> Stok Giriş</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="StokGiris" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Ürün</label>
+                        <select name="urunId" class="form-select" required>
+                            <option value="">-- Ürün Seçin --</option>
+                            @foreach (var u in ViewBag.Urunler)
+                            {
+                                <option value="@u.Id">@u.Ad (@u.Kod - Stok: @u.StokMiktari)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Giriş Miktarı</label>
+                        <input name="miktar" class="form-control" type="number" min="1" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Açıklama</label>
+                        <textarea name="aciklama" class="form-control" rows="3" placeholder="Teslimat notu vb."></textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success"><i class="bi bi-check-lg"></i> Stok Giriş Yap</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Geri</a>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer bg-light">
+                <small class="text-muted"><i class="bi bi-info-circle"></i> Stok giriş işlemi ürün stoğunu artırır.</small>
+            </div>
+        </div>
+    </div>
+</div>

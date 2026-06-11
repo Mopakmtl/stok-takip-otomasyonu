@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-cyan-dark text-white text-center">
+                <h4 class="mb-0"><i class="bi bi-person-plus"></i> Kayıt Ol</h4>
+            </div>
+            <div class="card-body">
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Ad Soyad</label>
+                        <input name="adSoyad" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Email</label>
+                        <input name="email" type="email" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Şifre</label>
+                        <input name="sifre" type="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-cyan w-100"><i class="bi bi-person-check"></i> Kayıt Ol</button>
+                </form>
+            </div>
+            <div class="card-footer text-center bg-light">
+                <small>Zaten hesabınız var mı? <a asp-action="Login" class="text-decoration-none">Giriş Yap</a></small>
+            </div>
+        </div>
+    </div>
+</div>

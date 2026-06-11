@@ -1,0 +1,42 @@
+@model StokTakip.Models.Urun
+@{
+    ViewData["Title"] = "Ürün Detay";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-cyan-dark text-white">
+                <h4 class="mb-0"><i class="bi bi-info-circle"></i> Ürün Detay</h4>
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered">
+                    <tr>
+                        <th class="bg-light">Kod</th>
+                        <td class="fw-bold">@Model.Kod</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Ürün Adı</th>
+                        <td>@Model.Ad</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Stok Miktarı</th>
+                        <td class="fw-bold @(Model.StokMiktari <= 10 ? "text-danger" : "text-success")">@Model.StokMiktari</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Birim Fiyat</th>
+                        <td>@Model.BirimFiyat.ToString("N2") TL</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Açıklama</th>
+                        <td>@(string.IsNullOrEmpty(Model.Aciklama) ? "-" : Model.Aciklama)</td>
+                    </tr>
+                </table>
+                <div class="d-flex gap-2">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning"><i class="bi bi-pencil"></i> Düzenle</a>
+                    <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Geri</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

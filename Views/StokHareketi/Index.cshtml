@@ -1,0 +1,63 @@
+@model List<StokTakip.Models.StokHareketi>
+@{
+    ViewData["Title"] = "Stok Hareketleri";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-cyan-dark"><i class="bi bi-arrow-left-right"></i> Stok Hareketleri</h2>
+        <p class="text-muted">Tüm stok giriş ve çıkış hareketleri.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="StokGiris" class="btn btn-success"><i class="bi bi-arrow-down-circle"></i> Stok Giriş</a>
+        <a asp-action="StokCikis" class="btn btn-danger"><i class="bi bi-arrow-up-circle"></i> Stok Çıkış</a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Tarih</th>
+                        <th>Ürün</th>
+                        <th>Tip</th>
+                        <th>Miktar</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var h in Model)
+                    {
+                        <tr>
+                            <td>@h.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td class="fw-bold">@h.Urun.Ad</td>
+                            <td>
+                                @if (h.Tip == "Giriş")
+                                {
+                                    <span class="badge bg-success fs-6">Giriş</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger fs-6">Çıkış</span>
+                                }
+                            </td>
+                            <td class="fw-bold">@h.Miktar</td>
+                            <td>@(h.Aciklama ?? "-")</td>
+                        </tr>
+                    }
+                    @if (Model.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">
+                                <i class="bi bi-inbox fs-3 d-block"></i>
+                                Henüz stok hareketi yok.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
