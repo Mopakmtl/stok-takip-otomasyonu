@@ -15,7 +15,8 @@ public class AppDbContext : DbContext
     {
         modelBuilder.Entity<StokHareketi>()
             .HasOne(s => s.Urun)
-            .WithMany()
-            .HasForeignKey(s => s.UrunId);
+            .WithMany(u => u.StokHareketleri)
+            .HasForeignKey(s => s.UrunId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

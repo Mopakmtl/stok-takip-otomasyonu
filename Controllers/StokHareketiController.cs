@@ -22,12 +22,13 @@ public class StokHareketiController : Controller
 
     public IActionResult StokGiris()
     {
-        ViewBag.Urunler = _db.Urunler.ToList();
+        ViewBag.Urunler = _db.Urunler.OrderBy(u => u.Ad).ToList();
         return View();
     }
 
     [HttpPost]
-    public IActionResult StokGiris(int urunId, int miktar, string aciklama)
+    [ValidateAntiForgeryToken]
+    public IActionResult StokGiris(int urunId, int miktar, string? aciklama)
     {
         var urun = _db.Urunler.Find(urunId);
         if (urun == null) return NotFound();
@@ -45,25 +46,27 @@ public class StokHareketiController : Controller
         _db.StokHareketleri.Add(hareket);
         _db.SaveChanges();
 
+        TempData["Success"] = $"{miktar} adet {urun.Ad} stoğa eklendi. Yeni stok: {urun.StokMiktari}";
         return RedirectToAction("Index");
     }
 
     public IActionResult StokCikis()
     {
-        ViewBag.Urunler = _db.Urunler.Where(u => u.StokMiktari > 0).ToList();
+        ViewBag.Urunler = _db.Urunler.Where(u => u.StokMiktari > 0).OrderBy(u => u.Ad).ToList();
         return View();
     }
 
     [HttpPost]
-    public IActionResult StokCikis(int urunId, int miktar, string aciklama)
+    [ValidateAntiForgeryToken]
+    public IActionResult StokCikis(int urunId, int miktar, string? aciklama)
     {
         var urun = _db.Urunler.Find(urunId);
         if (urun == null) return NotFound();
 
         if (urun.StokMiktari < miktar)
         {
-            ViewBag.Urunler = _db.Urunler.Where(u => u.StokMiktari > 0).ToList();
-            ViewBag.Error = "Yetersiz stok! Mevcut stok: " + urun.StokMiktari;
+            ViewBag.Urunler = _db.Urunler.Where(u => u.StokMiktari > 0).OrderBy(u => u.Ad).ToList();
+            ViewBag.Error = $"Yetersiz stok! {urun.Ad} için mevcut stok: {urun.StokMiktari}, talep edilen: {miktar}";
             return View();
         }
 
@@ -80,6 +83,7 @@ public class StokHareketiController : Controller
         _db.StokHareketleri.Add(hareket);
         _db.SaveChanges();
 
+        TempData["Success"] = $"{miktar} adet {urun.Ad} stoktan çıkarıldı. Kalan stok: {urun.StokMiktari}";
         return RedirectToAction("Index");
     }
 }

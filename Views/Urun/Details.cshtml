@@ -1,40 +1,111 @@
 @model StokTakip.Models.Urun
 @{
-    ViewData["Title"] = "Ürün Detay";
+    ViewData["Title"] = "Ürün Detay - " + Model.Ad;
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card shadow-sm">
-            <div class="card-header bg-cyan-dark text-white">
-                <h4 class="mb-0"><i class="bi bi-info-circle"></i> Ürün Detay</h4>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-cyan-dark text-white d-flex align-items-center">
+                    <i class="bi bi-box-seam fs-4 me-2"></i>
+                    <h4 class="mb-0">Ürün Detay</h4>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <div class="display-3 text-cyan-dark mb-2"><i class="bi bi-box-seam"></i></div>
+                        <h3>@Model.Ad</h3>
+                        <span class="badge bg-secondary fs-6">Kod: @Model.Kod</span>
+                    </div>
+                    <table class="table table-bordered">
+                        <tr>
+                            <th class="bg-light w-40">Stok Miktarı</th>
+                            <td>
+                                <span class="fw-bold fs-5 @(Model.StokMiktari <= 10 ? "text-danger" : Model.StokMiktari <= 25 ? "text-warning" : "text-success")">
+                                    @Model.StokMiktari adet
+                                </span>
+                                @if (Model.StokMiktari <= 10)
+                                {
+                                    <span class="badge bg-danger ms-2">Kritik Stok!</span>
+                                }
+                                else if (Model.StokMiktari <= 25)
+                                {
+                                    <span class="badge bg-warning text-dark ms-2">Düşük Stok</span>
+                                }
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Birim Fiyat</th>
+                            <td class="fw-bold">@Model.BirimFiyat.ToString("N2") TL</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Açıklama</th>
+                            <td>@(string.IsNullOrEmpty(Model.Aciklama) ? "<span class='text-muted'>Açıklama yok</span>" : Model.Aciklama)</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Toplam Hareket</th>
+                            <td>@(Model.StokHareketleri?.Count ?? 0) işlem</td>
+                        </tr>
+                    </table>
+                    <div class="d-flex gap-2">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning"><i class="bi bi-pencil"></i> Düzenle</a>
+                        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Geri</a>
+                    </div>
+                </div>
             </div>
-            <div class="card-body">
-                <table class="table table-bordered">
-                    <tr>
-                        <th class="bg-light">Kod</th>
-                        <td class="fw-bold">@Model.Kod</td>
-                    </tr>
-                    <tr>
-                        <th class="bg-light">Ürün Adı</th>
-                        <td>@Model.Ad</td>
-                    </tr>
-                    <tr>
-                        <th class="bg-light">Stok Miktarı</th>
-                        <td class="fw-bold @(Model.StokMiktari <= 10 ? "text-danger" : "text-success")">@Model.StokMiktari</td>
-                    </tr>
-                    <tr>
-                        <th class="bg-light">Birim Fiyat</th>
-                        <td>@Model.BirimFiyat.ToString("N2") TL</td>
-                    </tr>
-                    <tr>
-                        <th class="bg-light">Açıklama</th>
-                        <td>@(string.IsNullOrEmpty(Model.Aciklama) ? "-" : Model.Aciklama)</td>
-                    </tr>
-                </table>
-                <div class="d-flex gap-2">
-                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning"><i class="bi bi-pencil"></i> Düzenle</a>
-                    <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Geri</a>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-dark text-white d-flex align-items-center">
+                    <i class="bi bi-arrow-left-right fs-4 me-2"></i>
+                    <h4 class="mb-0">Stok Hareket Geçmişi</h4>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Tarih</th>
+                                    <th>Tip</th>
+                                    <th>Miktar</th>
+                                    <th>Açıklama</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.StokHareketleri != null && Model.StokHareketleri.Any())
+                                {
+                                    @foreach (var h in Model.StokHareketleri.OrderByDescending(x => x.Tarih))
+                                    {
+                                        <tr>
+                                            <td>@h.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                                            <td>
+                                                @if (h.Tip == "Giriş")
+                                                {
+                                                    <span class="badge bg-success">Giriş</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger">Çıkış</span>
+                                                }
+                                            </td>
+                                            <td class="fw-bold">@h.Miktar</td>
+                                            <td>@(h.Aciklama ?? "-")</td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="4" class="text-center text-muted py-4">
+                                            <i class="bi bi-inbox fs-2 d-block mb-1"></i>
+                                            Henüz stok hareketi yok.
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
